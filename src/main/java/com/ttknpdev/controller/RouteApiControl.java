@@ -6,14 +6,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-
 import java.util.LinkedHashMap;
 
 @RestController
 @RequestMapping(value = "/line")
 public class RouteApiControl {
-    private LineNotifyRepo lineNotifyRepo;
-    private Logback logback;
+
+    private final Logback logback;
+    private final LineNotifyRepo lineNotifyRepo;
 
     @Autowired
     public RouteApiControl(LineNotifyRepo lineNotifyRepo) {
@@ -22,7 +22,7 @@ public class RouteApiControl {
     }
 
     @GetMapping
-    private ResponseEntity testServer() {
+    private ResponseEntity<String> testServer() {
         return ResponseEntity.ok("8080 port is running");
     }
 
