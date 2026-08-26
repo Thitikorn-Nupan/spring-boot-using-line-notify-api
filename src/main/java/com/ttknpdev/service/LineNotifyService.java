@@ -14,16 +14,14 @@ import java.util.LinkedHashMap;
 @Service
 public class LineNotifyService implements LineNotifyRepo {
     private final Logback logback;
-    // **** Remember you can not access Properties if you are not injected by @Autowrite this Bean (LineNotifyRepo,LineNotifyService)
+    /// **** Remember you can not access Properties if you are not injected by @Autowrite this Bean (LineNotifyRepo,LineNotifyService)
     @Value(value = "${line.notify.url}")
     private String url;
     @Value(value = "${line.notify.token}")
     private String token;
-    // for requests
+    /// for requests
     private final RestTemplate restTemplate;
-    private final MultiValueMap<String, Object> valueMap; // only MultiValueMap,LinkedMultiValueMap work fine
-      // No HttpMessageConverter for java.util.LinkedHashMap,Map,... and content type "application/x-www-form-urlencoded"
-
+    private final MultiValueMap<String, Object> valueMap;
 
     public LineNotifyService() {
         restTemplate = new RestTemplate();
@@ -31,12 +29,14 @@ public class LineNotifyService implements LineNotifyRepo {
         valueMap = new LinkedMultiValueMap<>();
     }
 
+
     @Override
     public LinkedHashMap<String, Object> sendLineNotifyMessage(String message) throws Exception {
         valueMap.clear();
         valueMap.add("message", message);
         return callLineNotifyByMultiValueMap(valueMap);
     }
+
 
     @Override
     public LinkedHashMap<String, Object> sendLineNotifyMessageSticker(String message, int stickerPackageId, int stickerId) throws Exception {
@@ -47,6 +47,7 @@ public class LineNotifyService implements LineNotifyRepo {
         return callLineNotifyByMultiValueMap(valueMap);
     }
 
+
     @Override
     public LinkedHashMap<String, Object> sendLineNotifyMessageImageUrl(String message, String imageUrl) throws Exception {
         valueMap.clear();
@@ -55,7 +56,6 @@ public class LineNotifyService implements LineNotifyRepo {
         valueMap.add("imageFullsize", imageUrl);
         return callLineNotifyByMultiValueMap(valueMap);
     }
-
 
 
     @Override
@@ -77,6 +77,7 @@ public class LineNotifyService implements LineNotifyRepo {
         } else {
             headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED); // Or You can set up like headers.add("Content-Type", "application/x-www-form-urlencoded");
         }
+
         HttpEntity<MultiValueMap<String, Object>> request = new HttpEntity<>(map, headers);
         // it has many ways to request by RestTemplate
         ResponseEntity<LinkedHashMap> response = restTemplate.exchange(url, HttpMethod.POST, request, LinkedHashMap.class);
